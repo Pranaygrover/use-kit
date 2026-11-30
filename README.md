@@ -19,6 +19,7 @@ import { useToggle } from 'use-kit'
 - `useLocalStorage` — state persisted to `localStorage`
 - `usePrevious` — the previous render's value
 - `useInterval` — declarative `setInterval` that always calls the latest callback
+- `useMediaQuery` — live result of a CSS media query
 
 ### useToggle
 
@@ -91,6 +92,17 @@ function Clock() {
   const [running, setRunning] = useState(true)
   useInterval(() => setSeconds(s => s + 1), running ? 1000 : null)
   return <button onClick={() => setRunning(r => !r)}>{seconds}s</button>
+}
+```
+
+### useMediaQuery
+
+```tsx
+import { useMediaQuery } from 'use-kit'
+
+function Layout() {
+  const isWide = useMediaQuery('(min-width: 768px)')
+  return isWide ? <DesktopNav /> : <MobileNav />
 }
 ```
 
