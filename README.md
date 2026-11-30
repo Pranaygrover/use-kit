@@ -45,6 +45,7 @@ import { useToggle } from 'use-kit'
 - `useScrollPosition` — live window scroll position
 - `useLatest` — a ref that always holds the latest value
 - `useMousePosition` — live mouse position from `window.mousemove`
+- `useQueue` — a FIFO queue held in state, with enqueue / dequeue / peek / clear
 
 ### useToggle
 
@@ -521,6 +522,28 @@ function CursorFollower() {
     <p>
       Cursor: {x}, {y}
     </p>
+  )
+}
+```
+
+### useQueue
+
+```tsx
+import { useQueue } from 'use-kit'
+
+function TaskRunner() {
+  const [tasks, { enqueue, dequeue, size }] = useQueue<string>(['first'])
+  return (
+    <div>
+      <p>{size} tasks queued</p>
+      <button onClick={() => enqueue(`task ${size + 1}`)}>Add task</button>
+      <button onClick={() => dequeue()}>Run next</button>
+      <ul>
+        {tasks.map(task => (
+          <li key={task}>{task}</li>
+        ))}
+      </ul>
+    </div>
   )
 }
 ```
