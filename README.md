@@ -40,6 +40,7 @@ import { useToggle } from 'use-kit'
 - `useElementSize` — live element size via `ResizeObserver`
 - `useDebouncedCallback` — stable debounced function, always calls the latest callback
 - `useUndo` — state with undo, redo and reset
+- `useNetworkState` — live online status plus connection details where supported
 
 ### useToggle
 
@@ -441,6 +442,20 @@ function Editor() {
       </button>
     </div>
   )
+}
+```
+
+### useNetworkState
+
+```tsx
+import { useNetworkState } from 'use-kit'
+
+function VideoPlayer() {
+  const { online, effectiveType } = useNetworkState()
+  if (!online) return <p>You are offline — playback paused.</p>
+  // Serve a lighter stream on slow connections.
+  const quality = effectiveType === '4g' ? '1080p' : '480p'
+  return <p>Streaming in {quality}</p>
 }
 ```
 
