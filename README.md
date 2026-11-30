@@ -28,6 +28,7 @@ import { useToggle } from 'use-kit'
 - `useCopyToClipboard` — copy text to the clipboard, with a fallback
 - `useOnlineStatus` — live online/offline status
 - `useTimeout` — run a callback once after a delay, cancellable
+- `useDocumentTitle` — set document.title, restored on unmount
 
 ### useToggle
 
@@ -236,6 +237,17 @@ function Toast({ message }: { message: string }) {
   useTimeout(() => setVisible(false), 3000)
   if (!visible) return null
   return <div>{message}</div>
+}
+```
+
+### useDocumentTitle
+
+```tsx
+import { useDocumentTitle } from 'use-kit'
+
+function InboxPage({ unread }: { unread: number }) {
+  useDocumentTitle(`Inbox (${unread}) — use-kit`)
+  return <p>You have {unread} unread messages.</p>
 }
 ```
 
