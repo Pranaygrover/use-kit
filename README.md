@@ -42,6 +42,7 @@ import { useToggle } from 'use-kit'
 - `useUndo` — state with undo, redo and reset
 - `useNetworkState` — live online status plus connection details where supported
 - `usePageVisibility` — whether the tab is currently visible
+- `useScrollPosition` — live window scroll position
 
 ### useToggle
 
@@ -475,6 +476,18 @@ function Stopwatch() {
     return () => clearInterval(id)
   }, [visible])
   return <p>{seconds}s (paused while the tab is hidden)</p>
+}
+```
+
+### useScrollPosition
+
+```tsx
+import { useScrollPosition } from 'use-kit'
+
+function BackToTop() {
+  const { y } = useScrollPosition()
+  if (y < 400) return null
+  return <button onClick={() => window.scrollTo(0, 0)}>Back to top</button>
 }
 ```
 
