@@ -1,3 +1,5 @@
+export { useArray } from './useArray'
+export type { UseArrayActions } from './useArray'
 export { useAsync } from './useAsync'
 export type { AsyncStatus, UseAsyncResult } from './useAsync'
 export { useClickOutside } from './useClickOutside'
