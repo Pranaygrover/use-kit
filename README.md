@@ -60,6 +60,7 @@ import { useToggle } from 'use-kit'
 - `useStepper` — step state for a multi-step flow, with clamped navigation
 - `useForm` — controlled form state with a drop-in change handler
 - `useMap` — a Map held in state, with set, delete, get, has and reset
+- `useBoolean` — boolean state with toggle / set helpers, returned as an object
 
 ### useToggle
 
@@ -816,6 +817,27 @@ function Scores() {
       </button>
       <button onClick={() => remove('ada')}>Remove</button>
       <p>{scores.size} players</p>
+    </>
+  )
+}
+```
+
+### useBoolean
+
+```tsx
+import { useBoolean } from 'use-kit'
+
+function Modal() {
+  const { value: open, toggle, setFalse } = useBoolean(false)
+  return (
+    <>
+      <button onClick={toggle}>Toggle</button>
+      {open && (
+        <div>
+          The modal is open.
+          <button onClick={setFalse}>Close</button>
+        </div>
+      )}
     </>
   )
 }
