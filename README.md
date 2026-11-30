@@ -25,6 +25,7 @@ import { useToggle } from 'use-kit'
 - `useInterval` — declarative `setInterval` that always calls the latest callback
 - `useMediaQuery` — live result of a CSS media query
 - `useWindowSize` — live viewport size, updating on resize
+- `useCopyToClipboard` — copy text to the clipboard, with a fallback
 
 ### useToggle
 
@@ -192,6 +193,21 @@ import { useWindowSize } from 'use-kit'
 function ResponsiveBanner() {
   const { width } = useWindowSize()
   return <p>Viewport width: {width}px</p>
+}
+```
+
+### useCopyToClipboard
+
+```tsx
+import { useCopyToClipboard } from 'use-kit'
+
+function ShareButton({ link }: { link: string }) {
+  const [copiedText, copy] = useCopyToClipboard()
+  return (
+    <button onClick={() => copy(link)}>
+      {copiedText === link ? 'Copied!' : 'Copy link'}
+    </button>
+  )
 }
 ```
 
