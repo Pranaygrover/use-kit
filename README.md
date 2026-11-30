@@ -29,6 +29,7 @@ import { useToggle } from 'use-kit'
 - `useOnlineStatus` — live online/offline status
 - `useTimeout` — run a callback once after a delay, cancellable
 - `useDocumentTitle` — set document.title, restored on unmount
+- `useFetch` — fetch a URL as JSON with loading, data and error
 
 ### useToggle
 
@@ -248,6 +249,26 @@ import { useDocumentTitle } from 'use-kit'
 function InboxPage({ unread }: { unread: number }) {
   useDocumentTitle(`Inbox (${unread}) — use-kit`)
   return <p>You have {unread} unread messages.</p>
+}
+```
+
+### useFetch
+
+```tsx
+import { useFetch } from 'use-kit'
+
+function UserCard({ id }: { id: string }) {
+  const { data, loading, error, refetch } = useFetch<{ name: string }>(
+    `/api/users/${id}`,
+  )
+  if (loading) return <p>Loading…</p>
+  if (error) return <p>Failed to load.</p>
+  return (
+    <div>
+      <p>{data?.name}</p>
+      <button onClick={refetch}>Reload</button>
+    </div>
+  )
 }
 ```
 
