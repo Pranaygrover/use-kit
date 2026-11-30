@@ -41,6 +41,7 @@ import { useToggle } from 'use-kit'
 - `useDebouncedCallback` — stable debounced function, always calls the latest callback
 - `useUndo` — state with undo, redo and reset
 - `useNetworkState` — live online status plus connection details where supported
+- `usePageVisibility` — whether the tab is currently visible
 
 ### useToggle
 
@@ -456,6 +457,24 @@ function VideoPlayer() {
   // Serve a lighter stream on slow connections.
   const quality = effectiveType === '4g' ? '1080p' : '480p'
   return <p>Streaming in {quality}</p>
+}
+```
+
+### usePageVisibility
+
+```tsx
+import { useEffect, useState } from 'react'
+import { usePageVisibility } from 'use-kit'
+
+function Stopwatch() {
+  const visible = usePageVisibility()
+  const [seconds, setSeconds] = useState(0)
+  useEffect(() => {
+    if (!visible) return
+    const id = setInterval(() => setSeconds(s => s + 1), 1000)
+    return () => clearInterval(id)
+  }, [visible])
+  return <p>{seconds}s (paused while the tab is hidden)</p>
 }
 ```
 
