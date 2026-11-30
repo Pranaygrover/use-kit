@@ -46,6 +46,7 @@ import { useToggle } from 'use-kit'
 - `useLatest` — a ref that always holds the latest value
 - `useMousePosition` — live mouse position from `window.mousemove`
 - `useQueue` — a FIFO queue held in state, with enqueue / dequeue / peek / clear
+- `useRaf` — run a callback on every animation frame, pausable
 
 ### useToggle
 
@@ -544,6 +545,28 @@ function TaskRunner() {
         ))}
       </ul>
     </div>
+  )
+}
+```
+
+### useRaf
+
+```tsx
+import { useRef, useState } from 'react'
+import { useRaf } from 'use-kit'
+
+function SmoothCounter() {
+  const [count, setCount] = useState(0)
+  const start = useRef(0)
+  const [running, setRunning] = useState(true)
+  useRaf(time => {
+    if (start.current === 0) start.current = time
+    setCount(Math.floor((time - start.current) / 16))
+  }, running)
+  return (
+    <button onClick={() => setRunning(r => !r)}>
+      Frames: {count} ({running ? 'running' : 'paused'})
+    </button>
   )
 }
 ```
