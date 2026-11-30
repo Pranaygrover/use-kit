@@ -44,6 +44,7 @@ import { useToggle } from 'use-kit'
 - `usePageVisibility` — whether the tab is currently visible
 - `useScrollPosition` — live window scroll position
 - `useLatest` — a ref that always holds the latest value
+- `useMousePosition` — live mouse position from `window.mousemove`
 
 ### useToggle
 
@@ -506,6 +507,21 @@ function Logger({ message }: { message: string }) {
     return () => clearInterval(id)
   }, [latestMessage])
   return <p>{message}</p>
+}
+```
+
+### useMousePosition
+
+```tsx
+import { useMousePosition } from 'use-kit'
+
+function CursorFollower() {
+  const { x, y } = useMousePosition()
+  return (
+    <p>
+      Cursor: {x}, {y}
+    </p>
+  )
 }
 ```
 
