@@ -1,3 +1,5 @@
+export { useAsync } from './useAsync'
+export type { AsyncStatus, UseAsyncResult } from './useAsync'
 export { useClickOutside } from './useClickOutside'
 export { useDebounce } from './useDebounce'
 export { useEventListener } from './useEventListener'
