@@ -80,6 +80,20 @@ function Counter({ count }: { count: number }) {
 }
 ```
 
+### useInterval
+
+```tsx
+import { useState } from 'react'
+import { useInterval } from 'use-kit'
+
+function Clock() {
+  const [seconds, setSeconds] = useState(0)
+  const [running, setRunning] = useState(true)
+  useInterval(() => setSeconds(s => s + 1), running ? 1000 : null)
+  return <button onClick={() => setRunning(r => !r)}>{seconds}s</button>
+}
+```
+
 ## Development
 
 ```bash
