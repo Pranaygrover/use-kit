@@ -37,6 +37,7 @@ import { useToggle } from 'use-kit'
 - `useIsMounted` — stable callback reporting whether the component is mounted
 - `useGeolocation` — live device position from `navigator.geolocation`
 - `useDarkMode` — dark mode with a persisted preference, follows the system
+- `useElementSize` — live element size via `ResizeObserver`
 
 ### useToggle
 
@@ -375,6 +376,23 @@ function ThemeToggle() {
     <button onClick={toggle}>
       Switch to {isDark ? 'light' : 'dark'} mode
     </button>
+  )
+}
+```
+
+### useElementSize
+
+```tsx
+import { useElementSize } from 'use-kit'
+
+function MeasuredBox() {
+  const [ref, { width, height }] = useElementSize<HTMLDivElement>()
+  return (
+    <div ref={ref}>
+      <p>
+        Box: {width}×{height}px
+      </p>
+    </div>
   )
 }
 ```
