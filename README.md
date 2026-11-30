@@ -33,6 +33,7 @@ import { useToggle } from 'use-kit'
 - `useHover` — track whether the pointer is hovering over an element
 - `useSessionStorage` — state persisted to `sessionStorage` for the tab session
 - `useThrottle` — throttle a fast-changing value to at most one update per delay
+- `useKeyPress` — track whether a specific key is currently held down
 
 ### useToggle
 
@@ -312,6 +313,18 @@ function ScrollPosition() {
   const throttledY = useThrottle(y, 200)
   // Update y from a scroll listener; throttledY changes at most 5×/s.
   return <p>Scroll Y: {throttledY}px</p>
+}
+```
+
+### useKeyPress
+
+```tsx
+import { useKeyPress } from 'use-kit'
+
+function SaveHint() {
+  const ctrlHeld = useKeyPress('Control')
+  const sHeld = useKeyPress('s')
+  return <p>{ctrlHeld && sHeld ? 'Saving…' : 'Press Ctrl+S to save'}</p>
 }
 ```
 
