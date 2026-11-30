@@ -32,6 +32,7 @@ import { useToggle } from 'use-kit'
 - `useFetch` — fetch a URL as JSON with loading, data and error
 - `useHover` — track whether the pointer is hovering over an element
 - `useSessionStorage` — state persisted to `sessionStorage` for the tab session
+- `useThrottle` — throttle a fast-changing value to at most one update per delay
 
 ### useToggle
 
@@ -297,6 +298,20 @@ import { useSessionStorage } from 'use-kit'
 function CheckoutStep() {
   const [step, setStep] = useSessionStorage('checkout-step', 1)
   return <button onClick={() => setStep(step + 1)}>Step {step} — next</button>
+}
+```
+
+### useThrottle
+
+```tsx
+import { useState } from 'react'
+import { useThrottle } from 'use-kit'
+
+function ScrollPosition() {
+  const [y, setY] = useState(0)
+  const throttledY = useThrottle(y, 200)
+  // Update y from a scroll listener; throttledY changes at most 5×/s.
+  return <p>Scroll Y: {throttledY}px</p>
 }
 ```
 
