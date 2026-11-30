@@ -26,6 +26,7 @@ import { useToggle } from 'use-kit'
 - `useMediaQuery` — live result of a CSS media query
 - `useWindowSize` — live viewport size, updating on resize
 - `useCopyToClipboard` — copy text to the clipboard, with a fallback
+- `useOnlineStatus` — live online/offline status
 
 ### useToggle
 
@@ -208,6 +209,18 @@ function ShareButton({ link }: { link: string }) {
       {copiedText === link ? 'Copied!' : 'Copy link'}
     </button>
   )
+}
+```
+
+### useOnlineStatus
+
+```tsx
+import { useOnlineStatus } from 'use-kit'
+
+function ConnectionBanner() {
+  const online = useOnlineStatus()
+  if (online) return null
+  return <p>You are offline — changes will sync when you reconnect.</p>
 }
 ```
 
