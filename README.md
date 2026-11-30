@@ -49,6 +49,7 @@ import { useToggle } from 'use-kit'
 - `useRaf` — run a callback on every animation frame, pausable
 - `useIsClient` — false on the first render, true once mounted in the browser
 - `useIdle` — whether the user has been inactive for at least a timeout
+- `useCounter` — numeric counter with increment, decrement, set and reset
 
 ### useToggle
 
@@ -595,6 +596,27 @@ function AutoLock() {
   const isIdle = useIdle(5 * 60 * 1000)
   if (!isIdle) return <p>Welcome back — you are active.</p>
   return <p>You have been away for 5 minutes — session locked.</p>
+}
+```
+
+### useCounter
+
+```tsx
+import { useCounter } from 'use-kit'
+
+function QuantityPicker() {
+  const [count, { increment, decrement, reset }] = useCounter(1, {
+    min: 1,
+    max: 10,
+  })
+  return (
+    <div>
+      <button onClick={() => decrement()}>−</button>
+      <span>{count}</span>
+      <button onClick={() => increment()}>+</button>
+      <button onClick={reset}>Reset</button>
+    </div>
+  )
 }
 ```
 
