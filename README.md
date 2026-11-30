@@ -38,6 +38,7 @@ import { useToggle } from 'use-kit'
 - `useGeolocation` — live device position from `navigator.geolocation`
 - `useDarkMode` — dark mode with a persisted preference, follows the system
 - `useElementSize` — live element size via `ResizeObserver`
+- `useDebouncedCallback` — stable debounced function, always calls the latest callback
 
 ### useToggle
 
@@ -393,6 +394,30 @@ function MeasuredBox() {
         Box: {width}×{height}px
       </p>
     </div>
+  )
+}
+```
+
+### useDebouncedCallback
+
+```tsx
+import { useState } from 'react'
+import { useDebouncedCallback } from 'use-kit'
+
+function Search() {
+  const [query, setQuery] = useState('')
+  const search = useDebouncedCallback((value: string) => {
+    // Runs only after the user stops typing for 300ms.
+    fetch(`/api/search?q=${value}`)
+  }, 300)
+  return (
+    <input
+      value={query}
+      onChange={e => {
+        setQuery(e.target.value)
+        search(e.target.value)
+      }}
+    />
   )
 }
 ```
