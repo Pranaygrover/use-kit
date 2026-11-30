@@ -1,5 +1,7 @@
 export { useClickOutside } from './useClickOutside'
 export { useDebounce } from './useDebounce'
+export { useEventListener } from './useEventListener'
+export type { EventListenerTarget } from './useEventListener'
 export { useInterval } from './useInterval'
 export { useLocalStorage } from './useLocalStorage'
 export { useMediaQuery } from './useMediaQuery'
