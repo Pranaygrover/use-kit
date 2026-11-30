@@ -27,6 +27,7 @@ import { useToggle } from 'use-kit'
 - `useWindowSize` — live viewport size, updating on resize
 - `useCopyToClipboard` — copy text to the clipboard, with a fallback
 - `useOnlineStatus` — live online/offline status
+- `useTimeout` — run a callback once after a delay, cancellable
 
 ### useToggle
 
@@ -221,6 +222,20 @@ function ConnectionBanner() {
   const online = useOnlineStatus()
   if (online) return null
   return <p>You are offline — changes will sync when you reconnect.</p>
+}
+```
+
+### useTimeout
+
+```tsx
+import { useState } from 'react'
+import { useTimeout } from 'use-kit'
+
+function Toast({ message }: { message: string }) {
+  const [visible, setVisible] = useState(true)
+  useTimeout(() => setVisible(false), 3000)
+  if (!visible) return null
+  return <div>{message}</div>
 }
 ```
 
