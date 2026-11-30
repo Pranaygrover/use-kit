@@ -30,7 +30,7 @@ afterEach(() => {
   if (onlineDescriptor) {
     Object.defineProperty(window.navigator, 'onLine', onlineDescriptor)
   } else {
-    delete (window.navigator as Record<string, unknown>).onLine
+    delete (window.navigator as unknown as Record<string, unknown>).onLine
   }
   vi.restoreAllMocks()
 })
