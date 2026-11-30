@@ -15,9 +15,10 @@ export interface UseAsyncResult<T> {
 
 /**
  * Runs an async function and tracks its status, data and error. It runs
- * immediately on mount (and whenever `asyncFn` changes) unless
- * `immediate` is false, in which case only `execute` runs it. State
- * updates after unmount are ignored.
+ * once on mount (unless `immediate` is false), and `execute` runs it
+ * again on demand. The latest `asyncFn` is always used, so callers can
+ * pass an inline function without re-running the work on every render.
+ * State updates after unmount are ignored.
  */
 export function useAsync<T>(
   asyncFn: () => Promise<T>,
@@ -27,6 +28,11 @@ export function useAsync<T>(
   const [data, setData] = useState<T | undefined>(undefined)
   const [error, setError] = useState<unknown>(undefined)
   const mountedRef = useRef(true)
+  const fnRef = useRef(asyncFn)
+
+  useEffect(() => {
+    fnRef.current = asyncFn
+  })
 
   useEffect(() => {
     mountedRef.current = true
@@ -39,7 +45,7 @@ export function useAsync<T>(
     setStatus('pending')
     setError(undefined)
     try {
-      const result = await asyncFn()
+      const result = await fnRef.current()
       if (!mountedRef.current) return undefined
       setData(result)
       setStatus('success')
@@ -50,7 +56,7 @@ export function useAsync<T>(
       setStatus('error')
       return undefined
     }
-  }, [asyncFn])
+  }, [])
 
   useEffect(() => {
     if (immediate) void execute()
