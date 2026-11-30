@@ -43,6 +43,7 @@ import { useToggle } from 'use-kit'
 - `useNetworkState` — live online status plus connection details where supported
 - `usePageVisibility` — whether the tab is currently visible
 - `useScrollPosition` — live window scroll position
+- `useLatest` — a ref that always holds the latest value
 
 ### useToggle
 
@@ -488,6 +489,23 @@ function BackToTop() {
   const { y } = useScrollPosition()
   if (y < 400) return null
   return <button onClick={() => window.scrollTo(0, 0)}>Back to top</button>
+}
+```
+
+### useLatest
+
+```tsx
+import { useEffect } from 'react'
+import { useLatest } from 'use-kit'
+
+function Logger({ message }: { message: string }) {
+  const latestMessage = useLatest(message)
+  useEffect(() => {
+    // Reads the current message without re-subscribing when it changes.
+    const id = setInterval(() => console.log(latestMessage.current), 1000)
+    return () => clearInterval(id)
+  }, [latestMessage])
+  return <p>{message}</p>
 }
 ```
 
