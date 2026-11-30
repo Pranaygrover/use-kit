@@ -16,6 +16,7 @@ import { useToggle } from 'use-kit'
 
 - `useToggle` — boolean state with toggle / set helpers
 - `useAsync` — run an async function with status, data and error
+- `useCountdown` — countdown timer with start, pause and reset
 - `useClickOutside` — run a handler when a press starts outside an element
 - `useDebounce` — debounce a fast-changing value
 - `useEventListener` — attach a listener that always calls the latest handler
@@ -156,6 +157,27 @@ function UserProfile({ id }: { id: string }) {
     <div>
       <p>{data?.name}</p>
       <button onClick={execute}>Reload</button>
+    </div>
+  )
+}
+```
+
+### useCountdown
+
+```tsx
+import { useCountdown } from 'use-kit'
+
+function OtpTimer() {
+  const [secondsLeft, { isRunning, start, reset }] = useCountdown(30)
+  return (
+    <div>
+      <p>Resend code in {secondsLeft}s</p>
+      {!isRunning && secondsLeft === 0 && (
+        <button onClick={() => reset()}>Resend code</button>
+      )}
+      {!isRunning && secondsLeft > 0 && (
+        <button onClick={start}>Start timer</button>
+      )}
     </div>
   )
 }
