@@ -36,6 +36,20 @@ function Modal() {
 }
 ```
 
+### useDebounce
+
+```tsx
+import { useState } from 'react'
+import { useDebounce } from 'use-kit'
+
+function Search() {
+  const [query, setQuery] = useState('')
+  const debouncedQuery = useDebounce(query, 300)
+  // Fetch results only when debouncedQuery changes.
+  return <input value={query} onChange={e => setQuery(e.target.value)} />
+}
+```
+
 ## Development
 
 ```bash
