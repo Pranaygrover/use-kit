@@ -35,6 +35,7 @@ import { useToggle } from 'use-kit'
 - `useThrottle` — throttle a fast-changing value to at most one update per delay
 - `useKeyPress` — track whether a specific key is currently held down
 - `useIsMounted` — stable callback reporting whether the component is mounted
+- `useGeolocation` — live device position from `navigator.geolocation`
 
 ### useToggle
 
@@ -342,6 +343,23 @@ function UserProfile({ id }: { id: string }) {
     if (isMounted()) setUser(user)
   }
   return <button onClick={load}>Load user</button>
+}
+```
+
+### useGeolocation
+
+```tsx
+import { useGeolocation } from 'use-kit'
+
+function NearbyCafes() {
+  const { loading, latitude, longitude, error } = useGeolocation()
+  if (loading) return <p>Locating you…</p>
+  if (error) return <p>Location unavailable: {error.message}</p>
+  return (
+    <p>
+      You are at {latitude}, {longitude}
+    </p>
+  )
 }
 ```
 
