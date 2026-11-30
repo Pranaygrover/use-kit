@@ -59,6 +59,7 @@ import { useToggle } from 'use-kit'
 - `useKeyCombo` — whether every key in a combination is currently held down
 - `useStepper` — step state for a multi-step flow, with clamped navigation
 - `useForm` — controlled form state with a drop-in change handler
+- `useMap` — a Map held in state, with set, delete, get, has and reset
 
 ### useToggle
 
@@ -795,6 +796,27 @@ function SignupForm() {
         Reset
       </button>
     </form>
+  )
+}
+```
+
+### useMap
+
+```tsx
+import { useMap } from 'use-kit'
+
+function Scores() {
+  const [scores, { set, delete: remove, get }] = useMap<string, number>([
+    ['ada', 10],
+  ])
+  return (
+    <>
+      <button onClick={() => set('ada', (get('ada') ?? 0) + 1)}>
+        Ada: {get('ada')}
+      </button>
+      <button onClick={() => remove('ada')}>Remove</button>
+      <p>{scores.size} players</p>
+    </>
   )
 }
 ```
