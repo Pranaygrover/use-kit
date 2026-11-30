@@ -40,7 +40,9 @@ describe('usePageVisibility', () => {
   })
 
   it('treats prerender as not visible', () => {
-    mockVisibilityState('prerender')
+    // 'prerender' is a real visibilityState value in browsers, but this
+    // TS DOM lib's DocumentVisibilityState union omits it — cast to test it.
+    mockVisibilityState('prerender' as DocumentVisibilityState)
     const { result } = renderHook(() => usePageVisibility())
     expect(result.current).toBe(false)
   })
