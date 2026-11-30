@@ -63,6 +63,7 @@ import { useToggle } from 'use-kit'
 - `useBoolean` — boolean state with toggle / set helpers, returned as an object
 - `useWhyDidYouUpdate` — dev helper that logs which props changed between renders
 - `useDocumentEvent` — attach a listener to document that always calls the latest handler
+- `useWindowEvent` — attach a listener to window that always calls the latest handler
 
 ### useToggle
 
@@ -869,6 +870,21 @@ function ShortcutHint() {
     if (event.key === 'Escape') closeDialog()
   })
   return <div>Press Escape to close</div>
+}
+```
+
+### useWindowEvent
+
+```tsx
+import { useState } from 'react'
+import { useWindowEvent } from 'use-kit'
+
+function ResponsiveBanner() {
+  const [isNarrow, setIsNarrow] = useState(window.innerWidth < 640)
+  useWindowEvent('resize', () => {
+    setIsNarrow(window.innerWidth < 640)
+  })
+  return <div>{isNarrow ? 'Narrow' : 'Wide'}</div>
 }
 ```
 
