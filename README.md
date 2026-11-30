@@ -36,6 +36,7 @@ import { useToggle } from 'use-kit'
 - `useKeyPress` — track whether a specific key is currently held down
 - `useIsMounted` — stable callback reporting whether the component is mounted
 - `useGeolocation` — live device position from `navigator.geolocation`
+- `useDarkMode` — dark mode with a persisted preference, follows the system
 
 ### useToggle
 
@@ -359,6 +360,21 @@ function NearbyCafes() {
     <p>
       You are at {latitude}, {longitude}
     </p>
+  )
+}
+```
+
+### useDarkMode
+
+```tsx
+import { useDarkMode } from 'use-kit'
+
+function ThemeToggle() {
+  const [isDark, { toggle }] = useDarkMode()
+  return (
+    <button onClick={toggle}>
+      Switch to {isDark ? 'light' : 'dark'} mode
+    </button>
   )
 }
 ```
