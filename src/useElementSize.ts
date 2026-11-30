@@ -14,7 +14,7 @@ export interface ElementSize {
  * `{ width: 0, height: 0 }` before the first measurement and in
  * environments without `ResizeObserver`.
  */
-export function useElementSize<T extends HTMLElement>(): [
+export function useElementSize<T extends HTMLElement = HTMLDivElement>(): [
   RefObject<T>,
   ElementSize,
 ] {
