@@ -46,8 +46,8 @@ export function useCountdown(
   }, [isRunning])
 
   useEffect(() => {
-    if (secondsLeft === 0) setIsRunning(false)
-  }, [secondsLeft])
+    if (secondsLeft === 0 && isRunning) setIsRunning(false)
+  }, [secondsLeft, isRunning])
 
   return [secondsLeft, actions]
 }
