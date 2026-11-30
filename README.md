@@ -15,6 +15,7 @@ import { useToggle } from 'use-kit'
 ## Hooks
 
 - `useToggle` — boolean state with toggle / set helpers
+- `useAsync` — run an async function with status, data and error
 - `useClickOutside` — run a handler when a press starts outside an element
 - `useDebounce` — debounce a fast-changing value
 - `useEventListener` — attach a listener that always calls the latest handler
@@ -137,6 +138,26 @@ function KeyDisplay() {
   const [key, setKey] = useState('')
   useEventListener('keydown', e => setKey(e.key))
   return <p>Last key: {key}</p>
+}
+```
+
+### useAsync
+
+```tsx
+import { useAsync } from 'use-kit'
+
+function UserProfile({ id }: { id: string }) {
+  const { status, data, error, execute } = useAsync(
+    () => fetch(`/api/users/${id}`).then(r => r.json()),
+  )
+  if (status === 'pending') return <p>Loading…</p>
+  if (status === 'error') return <p>Failed: {String(error)}</p>
+  return (
+    <div>
+      <p>{data?.name}</p>
+      <button onClick={execute}>Reload</button>
+    </div>
+  )
 }
 ```
 
