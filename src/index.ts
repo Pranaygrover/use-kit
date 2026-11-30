@@ -1,6 +1,7 @@
 export { useDebounce } from './useDebounce'
 export { useInterval } from './useInterval'
 export { useLocalStorage } from './useLocalStorage'
+export { useMediaQuery } from './useMediaQuery'
 export { usePrevious } from './usePrevious'
 export { useToggle } from './useToggle'
 export type { UseToggleActions } from './useToggle'
