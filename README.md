@@ -20,6 +20,22 @@ import { useToggle } from 'use-kit'
 - `usePrevious` — the previous render's value
 - `useInterval` — declarative `setInterval` that always calls the latest callback
 
+### useToggle
+
+```tsx
+import { useToggle } from 'use-kit'
+
+function Modal() {
+  const [open, { toggle, setTrue, setFalse }] = useToggle(false)
+  return (
+    <>
+      <button onClick={toggle}>Toggle</button>
+      {open && <div>The modal is open.</div>}
+    </>
+  )
+}
+```
+
 ## Development
 
 ```bash
