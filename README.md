@@ -15,6 +15,7 @@ import { useToggle } from 'use-kit'
 ## Hooks
 
 - `useToggle` — boolean state with toggle / set helpers
+- `useClickOutside` — run a handler when a press starts outside an element
 - `useDebounce` — debounce a fast-changing value
 - `useLocalStorage` — state persisted to `localStorage`
 - `usePrevious` — the previous render's value
@@ -103,6 +104,25 @@ import { useMediaQuery } from 'use-kit'
 function Layout() {
   const isWide = useMediaQuery('(min-width: 768px)')
   return isWide ? <DesktopNav /> : <MobileNav />
+}
+```
+
+### useClickOutside
+
+```tsx
+import { useRef, useState } from 'react'
+import { useClickOutside } from 'use-kit'
+
+function Dropdown() {
+  const [open, setOpen] = useState(false)
+  const ref = useRef<HTMLDivElement>(null)
+  useClickOutside(ref, () => setOpen(false))
+  return (
+    <div ref={ref}>
+      <button onClick={() => setOpen(o => !o)}>Menu</button>
+      {open && <div>Dropdown content</div>}
+    </div>
+  )
 }
 ```
 
