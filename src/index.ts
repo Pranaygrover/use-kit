@@ -1,6 +1,7 @@
 export { useAsync } from './useAsync'
 export type { AsyncStatus, UseAsyncResult } from './useAsync'
 export { useClickOutside } from './useClickOutside'
+export { useCopyToClipboard } from './useCopyToClipboard'
 export { useCountdown } from './useCountdown'
 export type { UseCountdownActions } from './useCountdown'
 export { useDebounce } from './useDebounce'
