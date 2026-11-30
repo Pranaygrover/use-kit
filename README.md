@@ -34,6 +34,7 @@ import { useToggle } from 'use-kit'
 - `useSessionStorage` — state persisted to `sessionStorage` for the tab session
 - `useThrottle` — throttle a fast-changing value to at most one update per delay
 - `useKeyPress` — track whether a specific key is currently held down
+- `useIsMounted` — stable callback reporting whether the component is mounted
 
 ### useToggle
 
@@ -325,6 +326,22 @@ function SaveHint() {
   const ctrlHeld = useKeyPress('Control')
   const sHeld = useKeyPress('s')
   return <p>{ctrlHeld && sHeld ? 'Saving…' : 'Press Ctrl+S to save'}</p>
+}
+```
+
+### useIsMounted
+
+```tsx
+import { useIsMounted } from 'use-kit'
+
+function UserProfile({ id }: { id: string }) {
+  const isMounted = useIsMounted()
+  async function load() {
+    const user = await fetch(`/api/users/${id}`).then(r => r.json())
+    // The component may have unmounted while the request was in flight.
+    if (isMounted()) setUser(user)
+  }
+  return <button onClick={load}>Load user</button>
 }
 ```
 
