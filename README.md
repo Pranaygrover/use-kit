@@ -51,6 +51,7 @@ import { useToggle } from 'use-kit'
 - `useIdle` — whether the user has been inactive for at least a timeout
 - `useCounter` — numeric counter with increment, decrement, set and reset
 - `useArray` — array state with push, pop, insert, update, remove and reset
+- `useSet` — a Set held in state, with add, delete, has, toggle and reset
 
 ### useToggle
 
@@ -641,6 +642,27 @@ function TodoList() {
           </li>
         ))}
       </ul>
+    </div>
+  )
+}
+```
+
+### useSet
+
+```tsx
+import { useSet } from 'use-kit'
+
+function TagPicker() {
+  const [tags, { add, toggle, has }] = useSet<string>(['react'])
+  return (
+    <div>
+      {['react', 'typescript', 'css'].map(tag => (
+        <button key={tag} onClick={() => toggle(tag)}>
+          {tag} {has(tag) ? '✓' : ''}
+        </button>
+      ))}
+      <button onClick={() => add('new-tag')}>Add a tag</button>
+      <p>{tags.size} selected</p>
     </div>
   )
 }
