@@ -31,6 +31,7 @@ import { useToggle } from 'use-kit'
 - `useDocumentTitle` — set document.title, restored on unmount
 - `useFetch` — fetch a URL as JSON with loading, data and error
 - `useHover` — track whether the pointer is hovering over an element
+- `useSessionStorage` — state persisted to `sessionStorage` for the tab session
 
 ### useToggle
 
@@ -285,6 +286,17 @@ function HoverCard() {
       {hovered ? 'Hovering!' : 'Hover me'}
     </div>
   )
+}
+```
+
+### useSessionStorage
+
+```tsx
+import { useSessionStorage } from 'use-kit'
+
+function CheckoutStep() {
+  const [step, setStep] = useSessionStorage('checkout-step', 1)
+  return <button onClick={() => setStep(step + 1)}>Step {step} — next</button>
 }
 ```
 
