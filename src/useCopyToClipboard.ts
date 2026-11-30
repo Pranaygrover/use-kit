@@ -40,12 +40,13 @@ export function useCopyToClipboard(): [
         setCopiedText(text)
         return true
       }
-      const ok = await legacyCopy(text)
-      if (ok) setCopiedText(text)
-      return ok
     } catch {
-      return false
+      // The Clipboard API failed (e.g. permission denied) — fall
+      // through to the legacy fallback below instead of giving up.
     }
+    const ok = await legacyCopy(text)
+    if (ok) setCopiedText(text)
+    return ok
   }, [])
 
   return [copiedText, copy]
