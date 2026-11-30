@@ -39,6 +39,7 @@ import { useToggle } from 'use-kit'
 - `useDarkMode` — dark mode with a persisted preference, follows the system
 - `useElementSize` — live element size via `ResizeObserver`
 - `useDebouncedCallback` — stable debounced function, always calls the latest callback
+- `useUndo` — state with undo, redo and reset
 
 ### useToggle
 
@@ -418,6 +419,27 @@ function Search() {
         search(e.target.value)
       }}
     />
+  )
+}
+```
+
+### useUndo
+
+```tsx
+import { useUndo } from 'use-kit'
+
+function Editor() {
+  const [text, { set, undo, redo, canUndo, canRedo }] = useUndo('')
+  return (
+    <div>
+      <input value={text} onChange={e => set(e.target.value)} />
+      <button onClick={undo} disabled={!canUndo}>
+        Undo
+      </button>
+      <button onClick={redo} disabled={!canRedo}>
+        Redo
+      </button>
+    </div>
   )
 }
 ```
