@@ -24,6 +24,7 @@ const POSITION: GeolocationPosition = {
     toJSON: () => ({}),
   },
   timestamp: 1700000000000,
+  toJSON: () => ({}),
 }
 
 const POSITION_ERROR: GeolocationPositionError = {
