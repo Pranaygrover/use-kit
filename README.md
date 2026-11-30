@@ -30,6 +30,7 @@ import { useToggle } from 'use-kit'
 - `useTimeout` — run a callback once after a delay, cancellable
 - `useDocumentTitle` — set document.title, restored on unmount
 - `useFetch` — fetch a URL as JSON with loading, data and error
+- `useHover` — track whether the pointer is hovering over an element
 
 ### useToggle
 
@@ -267,6 +268,21 @@ function UserCard({ id }: { id: string }) {
     <div>
       <p>{data?.name}</p>
       <button onClick={refetch}>Reload</button>
+    </div>
+  )
+}
+```
+
+### useHover
+
+```tsx
+import { useHover } from 'use-kit'
+
+function HoverCard() {
+  const [ref, hovered] = useHover<HTMLDivElement>()
+  return (
+    <div ref={ref} style={{ background: hovered ? '#eee' : '#fff' }}>
+      {hovered ? 'Hovering!' : 'Hover me'}
     </div>
   )
 }
