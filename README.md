@@ -47,6 +47,7 @@ import { useToggle } from 'use-kit'
 - `useMousePosition` — live mouse position from `window.mousemove`
 - `useQueue` — a FIFO queue held in state, with enqueue / dequeue / peek / clear
 - `useRaf` — run a callback on every animation frame, pausable
+- `useIsClient` — false on the first render, true once mounted in the browser
 
 ### useToggle
 
@@ -568,6 +569,19 @@ function SmoothCounter() {
       Frames: {count} ({running ? 'running' : 'paused'})
     </button>
   )
+}
+```
+
+### useIsClient
+
+```tsx
+import { useIsClient } from 'use-kit'
+
+function BrowserOnlyMap() {
+  const isClient = useIsClient()
+  // Render a placeholder on the server so the markup hydrates cleanly.
+  if (!isClient) return <p>Loading map…</p>
+  return <div>{/* Map widget, which needs `window`. */}</div>
 }
 ```
 
