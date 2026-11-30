@@ -44,7 +44,7 @@ describe('useWhyDidYouUpdate', () => {
   it('logs added and removed props', () => {
     const { rerender } = renderHook(
       (props: Record<string, unknown>) => useWhyDidYouUpdate('Test', props),
-      { initialProps: { a: 1 } },
+      { initialProps: { a: 1 } as Record<string, unknown> },
     )
     rerender({ b: 2 })
     expect(logSpy).toHaveBeenCalledTimes(1)

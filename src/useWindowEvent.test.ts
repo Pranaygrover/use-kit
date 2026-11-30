@@ -42,7 +42,7 @@ describe('useWindowEvent', () => {
     const { rerender } = renderHook(
       ({ eventName }: { eventName: 'resize' | 'scroll' }) =>
         useWindowEvent(eventName, handler),
-      { initialProps: { eventName: 'resize' as const } },
+      { initialProps: { eventName: 'resize' as 'resize' | 'scroll' } },
     )
     rerender({ eventName: 'scroll' as const })
     act(() => {

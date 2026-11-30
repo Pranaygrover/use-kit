@@ -42,7 +42,7 @@ describe('useDocumentEvent', () => {
     const { rerender } = renderHook(
       ({ eventName }: { eventName: 'click' | 'keydown' }) =>
         useDocumentEvent(eventName, handler),
-      { initialProps: { eventName: 'click' as const } },
+      { initialProps: { eventName: 'click' as 'click' | 'keydown' } },
     )
     rerender({ eventName: 'keydown' as const })
     act(() => {
