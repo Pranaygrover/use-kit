@@ -21,6 +21,7 @@ const POSITION: GeolocationPosition = {
     altitudeAccuracy: null,
     heading: null,
     speed: null,
+    toJSON: () => ({}),
   },
   timestamp: 1700000000000,
 }
