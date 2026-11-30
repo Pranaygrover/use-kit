@@ -61,6 +61,7 @@ import { useToggle } from 'use-kit'
 - `useForm` — controlled form state with a drop-in change handler
 - `useMap` — a Map held in state, with set, delete, get, has and reset
 - `useBoolean` — boolean state with toggle / set helpers, returned as an object
+- `useWhyDidYouUpdate` — dev helper that logs which props changed between renders
 
 ### useToggle
 
@@ -840,6 +841,20 @@ function Modal() {
       )}
     </>
   )
+}
+```
+
+### useWhyDidYouUpdate
+
+```tsx
+import { useWhyDidYouUpdate } from 'use-kit'
+
+function Expensive({ user, items }: { user: User; items: Item[] }) {
+  // Logs e.g. `[why-did-you-update] Expensive { items: { from, to } }`
+  // whenever a prop changes by reference — nothing on mount, nothing
+  // when nothing changed.
+  useWhyDidYouUpdate('Expensive', { user, items })
+  return <div>{user.name}</div>
 }
 ```
 
