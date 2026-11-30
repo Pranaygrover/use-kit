@@ -53,6 +53,7 @@ import { useToggle } from 'use-kit'
 - `useArray` — array state with push, pop, insert, update, remove and reset
 - `useSet` — a Set held in state, with add, delete, has, toggle and reset
 - `useLongPress` — fire a callback when a press is held for a delay
+- `useOrientation` — live device orientation, with a viewport fallback
 
 ### useToggle
 
@@ -685,6 +686,18 @@ function HoldToConfirm() {
       {confirmed ? 'Confirmed!' : pressing ? 'Keep holding…' : 'Hold to confirm'}
     </button>
   )
+}
+```
+
+### useOrientation
+
+```tsx
+import { useOrientation } from 'use-kit'
+
+function RotateHint() {
+  const { type } = useOrientation()
+  if (type.startsWith('landscape')) return null
+  return <p>Rotate your device for a wider view.</p>
 }
 ```
 
