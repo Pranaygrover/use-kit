@@ -52,6 +52,7 @@ import { useToggle } from 'use-kit'
 - `useCounter` — numeric counter with increment, decrement, set and reset
 - `useArray` — array state with push, pop, insert, update, remove and reset
 - `useSet` — a Set held in state, with add, delete, has, toggle and reset
+- `useLongPress` — fire a callback when a press is held for a delay
 
 ### useToggle
 
@@ -664,6 +665,25 @@ function TagPicker() {
       <button onClick={() => add('new-tag')}>Add a tag</button>
       <p>{tags.size} selected</p>
     </div>
+  )
+}
+```
+
+### useLongPress
+
+```tsx
+import { useState } from 'react'
+import { useLongPress } from 'use-kit'
+
+function HoldToConfirm() {
+  const [confirmed, setConfirmed] = useState(false)
+  const [ref, pressing] = useLongPress(() => setConfirmed(true), {
+    delay: 800,
+  })
+  return (
+    <button ref={ref}>
+      {confirmed ? 'Confirmed!' : pressing ? 'Keep holding…' : 'Hold to confirm'}
+    </button>
   )
 }
 ```
