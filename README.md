@@ -50,6 +50,7 @@ import { useToggle } from 'use-kit'
 - `useIsClient` — false on the first render, true once mounted in the browser
 - `useIdle` — whether the user has been inactive for at least a timeout
 - `useCounter` — numeric counter with increment, decrement, set and reset
+- `useArray` — array state with push, pop, insert, update, remove and reset
 
 ### useToggle
 
@@ -615,6 +616,31 @@ function QuantityPicker() {
       <span>{count}</span>
       <button onClick={() => increment()}>+</button>
       <button onClick={reset}>Reset</button>
+    </div>
+  )
+}
+```
+
+### useArray
+
+```tsx
+import { useArray } from 'use-kit'
+
+function TodoList() {
+  const [todos, { push, removeAt, clear }] = useArray<string>(['Buy milk'])
+  return (
+    <div>
+      <button onClick={() => push(`Task ${todos.length + 1}`)}>
+        Add task
+      </button>
+      <button onClick={clear}>Clear all</button>
+      <ul>
+        {todos.map((todo, i) => (
+          <li key={todo}>
+            {todo} <button onClick={() => removeAt(i)}>Remove</button>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
