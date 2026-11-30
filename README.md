@@ -48,6 +48,7 @@ import { useToggle } from 'use-kit'
 - `useQueue` — a FIFO queue held in state, with enqueue / dequeue / peek / clear
 - `useRaf` — run a callback on every animation frame, pausable
 - `useIsClient` — false on the first render, true once mounted in the browser
+- `useIdle` — whether the user has been inactive for at least a timeout
 
 ### useToggle
 
@@ -582,6 +583,18 @@ function BrowserOnlyMap() {
   // Render a placeholder on the server so the markup hydrates cleanly.
   if (!isClient) return <p>Loading map…</p>
   return <div>{/* Map widget, which needs `window`. */}</div>
+}
+```
+
+### useIdle
+
+```tsx
+import { useIdle } from 'use-kit'
+
+function AutoLock() {
+  const isIdle = useIdle(5 * 60 * 1000)
+  if (!isIdle) return <p>Welcome back — you are active.</p>
+  return <p>You have been away for 5 minutes — session locked.</p>
 }
 ```
 
