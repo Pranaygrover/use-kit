@@ -54,6 +54,11 @@ import { useToggle } from 'use-kit'
 - `useSet` — a Set held in state, with add, delete, has, toggle and reset
 - `useLongPress` — fire a callback when a press is held for a delay
 - `useOrientation` — live device orientation, with a viewport fallback
+- `useBattery` — live battery status from `navigator.getBattery()`
+- `usePermission` — live state of a browser permission
+- `useKeyCombo` — whether every key in a combination is currently held down
+- `useStepper` — step state for a multi-step flow, with clamped navigation
+- `useForm` — controlled form state with a drop-in change handler
 
 ### useToggle
 
@@ -698,6 +703,99 @@ function RotateHint() {
   const { type } = useOrientation()
   if (type.startsWith('landscape')) return null
   return <p>Rotate your device for a wider view.</p>
+}
+```
+
+### useBattery
+
+```tsx
+import { useBattery } from 'use-kit'
+
+function BatteryIndicator() {
+  const { supported, charging, level } = useBattery()
+  if (!supported) return null
+  return (
+    <p>
+      Battery: {Math.round(level * 100)}% {charging ? '(charging)' : ''}
+    </p>
+  )
+}
+```
+
+### usePermission
+
+```tsx
+import { usePermission } from 'use-kit'
+
+function LocationButton() {
+  const state = usePermission('geolocation')
+  return (
+    <button disabled={state === 'denied'}>
+      {state === 'granted'
+        ? 'Find nearby'
+        : state === 'prompt'
+          ? 'Allow location to find nearby'
+          : 'Location unavailable'}
+    </button>
+  )
+}
+```
+
+### useKeyCombo
+
+```tsx
+import { useKeyCombo } from 'use-kit'
+
+function SaveHint() {
+  const saving = useKeyCombo(['Control', 's'])
+  return <p>{saving ? 'Saving…' : 'Press Ctrl+S to save'}</p>
+}
+```
+
+### useStepper
+
+```tsx
+import { useStepper } from 'use-kit'
+
+function Checkout() {
+  const [step, { next, back, canNext, canBack }] = useStepper([
+    'Details',
+    'Payment',
+    'Confirm',
+  ])
+  return (
+    <div>
+      <p>Step {step + 1} of 3</p>
+      <button onClick={back} disabled={!canBack}>
+        Back
+      </button>
+      <button onClick={next} disabled={!canNext}>
+        Next
+      </button>
+    </div>
+  )
+}
+```
+
+### useForm
+
+```tsx
+import { useForm } from 'use-kit'
+
+function SignupForm() {
+  const { values, handleChange, reset, isDirty } = useForm({
+    name: '',
+    email: '',
+  })
+  return (
+    <form>
+      <input name="name" value={values.name} onChange={handleChange} />
+      <input name="email" value={values.email} onChange={handleChange} />
+      <button type="button" onClick={reset} disabled={!isDirty}>
+        Reset
+      </button>
+    </form>
+  )
 }
 ```
 
