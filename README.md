@@ -24,6 +24,7 @@ import { useToggle } from 'use-kit'
 - `usePrevious` — the previous render's value
 - `useInterval` — declarative `setInterval` that always calls the latest callback
 - `useMediaQuery` — live result of a CSS media query
+- `useWindowSize` — live viewport size, updating on resize
 
 ### useToggle
 
@@ -180,6 +181,17 @@ function OtpTimer() {
       )}
     </div>
   )
+}
+```
+
+### useWindowSize
+
+```tsx
+import { useWindowSize } from 'use-kit'
+
+function ResponsiveBanner() {
+  const { width } = useWindowSize()
+  return <p>Viewport width: {width}px</p>
 }
 ```
 
