@@ -64,6 +64,22 @@ function ThemePicker() {
 }
 ```
 
+### usePrevious
+
+```tsx
+import { usePrevious } from 'use-kit'
+
+function Counter({ count }: { count: number }) {
+  const previous = usePrevious(count)
+  return (
+    <p>
+      Count: {count}
+      {previous !== undefined && ` (was ${previous})`}
+    </p>
+  )
+}
+```
+
 ## Development
 
 ```bash

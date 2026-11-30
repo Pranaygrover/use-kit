@@ -1,4 +1,5 @@
 export { useDebounce } from './useDebounce'
 export { useLocalStorage } from './useLocalStorage'
+export { usePrevious } from './usePrevious'
 export { useToggle } from './useToggle'
 export type { UseToggleActions } from './useToggle'
