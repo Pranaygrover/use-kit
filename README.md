@@ -62,6 +62,7 @@ import { useToggle } from 'use-kit'
 - `useMap` — a Map held in state, with set, delete, get, has and reset
 - `useBoolean` — boolean state with toggle / set helpers, returned as an object
 - `useWhyDidYouUpdate` — dev helper that logs which props changed between renders
+- `useDocumentEvent` — attach a listener to document that always calls the latest handler
 
 ### useToggle
 
@@ -855,6 +856,19 @@ function Expensive({ user, items }: { user: User; items: Item[] }) {
   // when nothing changed.
   useWhyDidYouUpdate('Expensive', { user, items })
   return <div>{user.name}</div>
+}
+```
+
+### useDocumentEvent
+
+```tsx
+import { useDocumentEvent } from 'use-kit'
+
+function ShortcutHint() {
+  useDocumentEvent('keydown', event => {
+    if (event.key === 'Escape') closeDialog()
+  })
+  return <div>Press Escape to close</div>
 }
 ```
 
