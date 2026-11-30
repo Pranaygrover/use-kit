@@ -17,6 +17,7 @@ import { useToggle } from 'use-kit'
 - `useToggle` — boolean state with toggle / set helpers
 - `useClickOutside` — run a handler when a press starts outside an element
 - `useDebounce` — debounce a fast-changing value
+- `useEventListener` — attach a listener that always calls the latest handler
 - `useLocalStorage` — state persisted to `localStorage`
 - `usePrevious` — the previous render's value
 - `useInterval` — declarative `setInterval` that always calls the latest callback
@@ -123,6 +124,19 @@ function Dropdown() {
       {open && <div>Dropdown content</div>}
     </div>
   )
+}
+```
+
+### useEventListener
+
+```tsx
+import { useState } from 'react'
+import { useEventListener } from 'use-kit'
+
+function KeyDisplay() {
+  const [key, setKey] = useState('')
+  useEventListener('keydown', e => setKey(e.key))
+  return <p>Last key: {key}</p>
 }
 ```
 
