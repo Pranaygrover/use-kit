@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 
 export interface UseToggleActions {
   /** Flip the value. */
@@ -23,5 +23,10 @@ export function useToggle(initialValue = false): [boolean, UseToggleActions] {
   const setFalse = useCallback(() => setState(false), [])
   const setValue = useCallback((next: boolean) => setState(next), [])
 
-  return [value, { toggle, setTrue, setFalse, setValue }]
+  const actions = useMemo(
+    () => ({ toggle, setTrue, setFalse, setValue }),
+    [toggle, setTrue, setFalse, setValue],
+  )
+
+  return [value, actions]
 }
