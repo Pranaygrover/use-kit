@@ -65,6 +65,7 @@ import { useToggle } from 'use-kit'
 - `useDocumentEvent` — attach a listener to document that always calls the latest handler
 - `useWindowEvent` — attach a listener to window that always calls the latest handler
 - `useIsFirstRender` — whether this is the component's first render
+- `useUpdateEffect` — like useEffect, but skips the first render
 
 ### useToggle
 
@@ -899,6 +900,24 @@ function Profile({ name }: { name: string }) {
   // Show a skeleton only on the very first paint.
   if (isFirstRender) return <p>Loading profile…</p>
   return <p>Hello, {name}.</p>
+}
+```
+
+### useUpdateEffect
+
+```tsx
+import { useState } from 'react'
+import { useUpdateEffect } from 'use-kit'
+
+function Autosave({ draft }: { draft: string }) {
+  const [saved, setSaved] = useState(false)
+  // Saves only after the user edits — never on the initial mount.
+  useUpdateEffect(() => {
+    setSaved(false)
+    const id = setTimeout(() => setSaved(true), 500)
+    return () => clearTimeout(id)
+  }, [draft])
+  return <p>{saved ? 'Saved' : 'Saving…'}</p>
 }
 ```
 
