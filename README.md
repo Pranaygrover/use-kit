@@ -67,6 +67,7 @@ import { useToggle } from 'use-kit'
 - `useIsFirstRender` — whether this is the component's first render
 - `useUpdateEffect` — like useEffect, but skips the first render
 - `useThrottleValue` — throttle a value with configurable leading/trailing edges
+- `useDeepCompareMemo` — keep a stable reference while a value stays deeply equal
 
 ### useToggle
 
@@ -939,6 +940,23 @@ function SearchBox() {
       <p>Searching for: {throttledQuery}</p>
     </>
   )
+}
+```
+
+### useDeepCompareMemo
+
+```tsx
+import { useEffect } from 'react'
+import { useDeepCompareMemo } from 'use-kit'
+
+function UserList({ filter }: { filter: { query: string; page: number } }) {
+  // The filter object is rebuilt on every render — but the effect only
+  // refires when its contents actually change.
+  const stableFilter = useDeepCompareMemo(filter)
+  useEffect(() => {
+    fetch(`/api/users?query=${stableFilter.query}&page=${stableFilter.page}`)
+  }, [stableFilter])
+  return null
 }
 ```
 
