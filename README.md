@@ -64,6 +64,7 @@ import { useToggle } from 'use-kit'
 - `useWhyDidYouUpdate` — dev helper that logs which props changed between renders
 - `useDocumentEvent` — attach a listener to document that always calls the latest handler
 - `useWindowEvent` — attach a listener to window that always calls the latest handler
+- `useIsFirstRender` — whether this is the component's first render
 
 ### useToggle
 
@@ -885,6 +886,19 @@ function ResponsiveBanner() {
     setIsNarrow(window.innerWidth < 640)
   })
   return <div>{isNarrow ? 'Narrow' : 'Wide'}</div>
+}
+```
+
+### useIsFirstRender
+
+```tsx
+import { useIsFirstRender } from 'use-kit'
+
+function Profile({ name }: { name: string }) {
+  const isFirstRender = useIsFirstRender()
+  // Show a skeleton only on the very first paint.
+  if (isFirstRender) return <p>Loading profile…</p>
+  return <p>Hello, {name}.</p>
 }
 ```
 
