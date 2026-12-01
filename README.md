@@ -68,6 +68,7 @@ import { useToggle } from 'use-kit'
 - `useUpdateEffect` — like useEffect, but skips the first render
 - `useThrottleValue` — throttle a value with configurable leading/trailing edges
 - `useDeepCompareMemo` — keep a stable reference while a value stays deeply equal
+- `useFavicon` — set the page favicon, restored on unmount
 
 ### useToggle
 
@@ -957,6 +958,18 @@ function UserList({ filter }: { filter: { query: string; page: number } }) {
     fetch(`/api/users?query=${stableFilter.query}&page=${stableFilter.page}`)
   }, [stableFilter])
   return null
+}
+```
+
+### useFavicon
+
+```tsx
+import { useFavicon } from 'use-kit'
+
+function UnreadTab({ unread }: { unread: number }) {
+  // Show a red-dot favicon while there are unread messages.
+  useFavicon(unread > 0 ? '/favicon-alert.ico' : '/favicon.ico')
+  return <p>{unread} unread messages.</p>
 }
 ```
 
