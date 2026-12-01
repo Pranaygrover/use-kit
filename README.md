@@ -66,6 +66,7 @@ import { useToggle } from 'use-kit'
 - `useWindowEvent` — attach a listener to window that always calls the latest handler
 - `useIsFirstRender` — whether this is the component's first render
 - `useUpdateEffect` — like useEffect, but skips the first render
+- `useThrottleValue` — throttle a value with configurable leading/trailing edges
 
 ### useToggle
 
@@ -918,6 +919,26 @@ function Autosave({ draft }: { draft: string }) {
     return () => clearTimeout(id)
   }, [draft])
   return <p>{saved ? 'Saved' : 'Saving…'}</p>
+}
+```
+
+### useThrottleValue
+
+```tsx
+import { useState } from 'react'
+import { useThrottleValue } from 'use-kit'
+
+function SearchBox() {
+  const [query, setQuery] = useState('')
+  // Trailing only: the query updates at most once per 300ms, always
+  // with the latest text — no request fires on the first keystroke.
+  const throttledQuery = useThrottleValue(query, 300, { leading: false })
+  return (
+    <>
+      <input value={query} onChange={e => setQuery(e.target.value)} />
+      <p>Searching for: {throttledQuery}</p>
+    </>
+  )
 }
 ```
 
